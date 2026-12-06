@@ -391,9 +391,31 @@ To re-enter your WiFi name and password or your PC's IP address:
 - Check the WiFi name and password you entered.
 - Your WiFi must be **2.4 GHz**; the ESP32 doesn't support 5 GHz.
 - Press the ESP32 reset (EN) button. This often helps if the WiFi is configured correctly.
-- Make sure you uploaded the correct `config.yaml` for your board (see "Which ESP32 boards are
-  supported?" above).
+- Make sure you uploaded the correct `config.yaml` for your board (see the next entry).
 - Reset the WiFi configuration (above) and enter your settings again.
+
+### The ESP32 always starts WiFi setup: "BOOT button pressed"
+
+The ESP32 never joins your WiFi. Instead, every time it starts, the Serial Monitor shows the BOOT
+button as pressed and the ESP32 starts its `KAIA.AI` setup hotspot, even though you aren't touching
+the button:
+
+```
+/network.yaml found; loaded OK
+/config.yaml found; loaded OK
+To enter web config push-and-release EN, then push-and-hold BOOT within 1 sec
+BOOT button pressed. Keep pressing for web config.
+Setting up WiFi KAIA.AI; browse to http://192.168.4.1
+```
+
+The BOOT button is almost certainly fine. The sketch data holds the wrong `config.yaml` for your
+board. The boards the firmware supports use different GPIO pins for the BOOT button. A config
+written for another board points to a pin your board doesn't use, and the firmware reads that pin
+as a button held down.
+
+To fix it, upload the config that matches your board as the sketch data (Chapter 3). For the kit's
+Maker's Pet BDC-30P driver board with the Maker's Pet ESP32-E 30-pin module, that's the default
+[`config.yaml`](https://github.com/kaiaai/firmware/blob/iron/kaiaai-esp32/data/config.yaml).
 
 ### The ESP32 connects to WiFi, but not to the ROS2 PC
 

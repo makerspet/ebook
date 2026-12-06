@@ -19,6 +19,7 @@ python tools/fetch_videos.py        # once: downloads the videos into work/ (git
 python tools/build.py               # build/ebook-draft.pdf, with open questions
 python tools/build.py --timestamps  # same, each figure labeled with its timestamp or file name
 python tools/build.py --final       # build/ebook.pdf
+python tools/build.py --lang es      # Spanish edition: build/ebook-es-draft.pdf (add --final for build/ebook-es.pdf)
 ```
 
 ## Reviewing figures

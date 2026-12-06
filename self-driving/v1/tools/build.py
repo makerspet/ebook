@@ -13,7 +13,7 @@ The frame is grabbed from work/video/*<VIDEO_ID>.mp4 at build time (download the
 first, see README). Edit the timestamp and rebuild to swap an illustration.
 Ordinary image URLs/paths also work; remote images are cached in work/cache/.
 """
-import argparse, glob, hashlib, html, os, re, subprocess, sys, urllib.request
+import argparse, glob, hashlib, html, json, os, re, subprocess, sys, urllib.request
 
 import imageio_ffmpeg
 import markdown
@@ -321,9 +321,13 @@ def slug(text):
     return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
 
 
-def build(draft, labels):
+def build(draft, labels, lang='en'):
+    # chapters, cover template and edition date are per language; images, assets and CSS are shared
+    text_dir = BOOK if lang == 'en' else os.path.join(BOOK, lang)
+    if not os.path.isdir(text_dir):
+        sys.exit(f'no such language folder: {text_dir}')
     os.makedirs(OUT, exist_ok=True)
-    files = sorted(glob.glob(os.path.join(BOOK, '[0-9]*.md')))
+    files = sorted(glob.glob(os.path.join(text_dir, '[0-9]*.md')))
     chapters, toc = [], []
     for path in files:
         text = open(path, encoding='utf-8').read()
@@ -342,18 +346,21 @@ def build(draft, labels):
         if m and kind == 'chapter':
             toc.append((m.group(1), re.sub('<[^>]+>', '', m.group(2))))
             # move "3." / "Appendix B." into data-num so the running header shows just the title
-            n = re.match(r'((?:Appendix [A-Z]|\d+)\.)\s+(.*)', m.group(2), re.S)
+            n = re.match(r'((?:Appendix [A-Z]|Apéndice [A-Z]|\d+)\.)\s+(.*)', m.group(2), re.S)
             if n:
                 body = body.replace(m.group(0), f'<h1 id="{m.group(1)}" data-num="{n.group(1)}">{n.group(2)}</h1>', 1)
         chapters.append(f'<section class="{kind}">\n{body}\n</section>')
     toc_html = '\n'.join(f'<li><a href="#{a}"><span class="t">{html.escape(t)}</span><span class="dots"></span><span class="pn"></span></a></li>' for a, t in toc)
-    tpl = open(os.path.join(BOOK, 'template.html'), encoding='utf-8').read()
-    page = (tpl.replace('{{css}}', open(os.path.join(BOOK, 'style.css'), encoding='utf-8').read())
+    tpl = open(os.path.join(text_dir, 'template.html'), encoding='utf-8').read()
+    css = open(os.path.join(BOOK, 'style.css'), encoding='utf-8').read()
+    title = re.search(r'<title>(.*?)</title>', tpl).group(1)  # running header = the book's title
+    css = re.sub(r'(@top-right \{ content: )"[^"]*"', lambda m: m.group(1) + json.dumps(title, ensure_ascii=False), css, count=1)
+    page = (tpl.replace('{{css}}', css)
                .replace('{{toc}}', toc_html)
                .replace('{{body}}', '\n'.join(chapters))
                .replace('{{draft}}', 'draft' if draft else 'final')
                .replace('{{pagedjs}}', PAGED_JS))
-    meta = dict(line.split(':', 1) for line in open(os.path.join(BOOK, 'edition.txt'), encoding='utf-8')
+    meta = dict(line.split(':', 1) for line in open(os.path.join(text_dir, 'edition.txt'), encoding='utf-8')
                 if ':' in line)
     meta = {k.strip(): v.strip() for k, v in meta.items()}
     page = (page.replace('{{edition}}', meta['edition']).replace('{{date}}', meta['date'])
@@ -362,7 +369,7 @@ def build(draft, labels):
                   lambda m: f'src="{grab(*m.groups())}"', page)
     page = page.replace('src="assets/', f'src="file:///{BOOK.replace(os.sep, "/")}/assets/')  # cover art
     page = remote_images(page)
-    name = 'ebook-draft' if draft else 'ebook'
+    name = ('ebook' if lang == 'en' else f'ebook-{lang}') + ('-draft' if draft else '')
     html_path = os.path.join(OUT, name + '.html')
     open(html_path, 'w', encoding='utf-8').write(page)
     pdf_path = os.path.join(OUT, name + '.pdf')
@@ -390,7 +397,8 @@ def render_pdf(html_path, pdf_path):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--final', action='store_true', help='omit draft notes')
+    ap.add_argument('--lang', default='en', help='edition language: en (book/) or a folder under book/, e.g. es')
     ap.add_argument('--timestamps', action='store_true',
                     help='label each figure with its video timestamp or file name')
     a = ap.parse_args()
-    build(draft=not a.final, labels=a.timestamps)
+    build(draft=not a.final, labels=a.timestamps, lang=a.lang)

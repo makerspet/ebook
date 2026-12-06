@@ -84,7 +84,7 @@ container exits. Keep your programs on your PC instead and share the folder with
    with `0` meaning straight ahead:
 
     ```
-    closest: 0.17 m at  -1 degrees
+    closest: 0.17 m at   -1 degrees
     ```
 
 5. In the Gazebo window, press **T** (translate mode), drag the ball to another spot near the
