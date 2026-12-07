@@ -1,0 +1,6 @@
+edition: 1.0
+date: Dezember 2026
+
+tip: Tipp
+note: Hinweis
+warning: Warnung

@@ -1,0 +1,6 @@
+edition: 1.0
+date: décembre 2026
+
+tip: Astuce
+note: Remarque
+warning: Attention

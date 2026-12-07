@@ -1,2 +1,6 @@
 edition: 1.0
 date: diciembre de 2026
+
+tip: Consejo
+note: Nota
+warning: Advertencia

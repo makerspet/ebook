@@ -1,0 +1,6 @@
+edition: 1.0
+date: Aralık 2026
+
+tip: İpucu
+note: Not
+warning: Uyarı

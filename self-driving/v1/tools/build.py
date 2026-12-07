@@ -346,7 +346,7 @@ def build(draft, labels, lang='en'):
         if m and kind == 'chapter':
             toc.append((m.group(1), re.sub('<[^>]+>', '', m.group(2))))
             # move "3." / "Appendix B." into data-num so the running header shows just the title
-            n = re.match(r'((?:Appendix [A-Z]|Apéndice [A-Z]|\d+)\.)\s+(.*)', m.group(2), re.S)
+            n = re.match(r'((?:\S+ [A-Z]|\d+)\.)\s+(.*)', m.group(2), re.S)  # "3.", "Appendix B.", "附录 B."
             if n:
                 body = body.replace(m.group(0), f'<h1 id="{m.group(1)}" data-num="{n.group(1)}">{n.group(2)}</h1>', 1)
         chapters.append(f'<section class="{kind}">\n{body}\n</section>')
@@ -364,7 +364,11 @@ def build(draft, labels, lang='en'):
                 if ':' in line)
     meta = {k.strip(): v.strip() for k, v in meta.items()}
     page = (page.replace('{{edition}}', meta['edition']).replace('{{date}}', meta['date'])
-                .replace('{{year}}', meta['date'].split()[-1]))
+                .replace('{{year}}', re.search(r'\d{4}', meta['date']).group(0)))
+    for kind in ('tip', 'note', 'warning'):  # untitled callouts: "Tip" -> the edition's word (edition.txt)
+        if kind in meta:
+            page = page.replace(f'<p class="admonition-title">{kind.title()}</p>',
+                                f'<p class="admonition-title">{html.escape(meta[kind])}</p>')
     page = re.sub(r'src="yt:([\w-]{11})@([\d:.]+)(?:#crop=([\d.,]+))?"',  # cover image in the template
                   lambda m: f'src="{grab(*m.groups())}"', page)
     page = page.replace('src="assets/', f'src="file:///{BOOK.replace(os.sep, "/")}/assets/')  # cover art

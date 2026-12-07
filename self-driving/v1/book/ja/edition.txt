@@ -1,0 +1,6 @@
+edition: 1.0
+date: 2026年12月
+
+tip: ヒント
+note: 注記
+warning: 警告

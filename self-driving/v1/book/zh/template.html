@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans" class="{{draft}}">
+<head>
+<meta charset="utf-8">
+<title>亲手打造、编程自主导航机器人</title>
+<style>{{css}}</style>
+<script>
+  window.PagedConfig = { auto: true, after: () => { window.__pagedDone = true; } };
+</script>
+<script src="{{pagedjs}}"></script>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-brand"><img src="assets/logo.png" alt=""><span>Maker's Pet<sup>&reg;</sup></span></div>
+  <img class="cover-robot" src="assets/robot.png" alt="">
+  <div class="cover-text">
+    <div class="cover-title">亲手打造、编程<br>自主导航机器人</div>
+    <p class="cover-tag">无需机器人经验，硬件可选。</p>
+  </div>
+</section>
+
+<section class="colophon">
+  <p><strong>亲手打造、编程自主导航机器人</strong><br>
+  第 {{edition}} 版，{{date}}</p>
+  <p>作者：Ilia O.</p>
+  <p>&copy; {{year}} REMAKE AI Statutory Trust, d/b/a Maker's Pet<br>
+  <a href="https://makerspet.com">makerspet.com</a></p>
+  <p>Maker's Pet<sup>&reg;</sup> 是 REMAKE AI Statutory Trust 的注册商标。</p>
+  <p>最新版本、组装说明和支持链接（英文）见
+  <a href="https://makerspet.com/blog/bld-120mm-pack/">makerspet.com/blog/bld-120mm-pack</a>。</p>
+</section>
+
+<section class="toc">
+  <h2>目录</h2>
+  <ol>
+{{toc}}
+  </ol>
+</section>
+
+{{body}}
+
+</body>
+</html>
