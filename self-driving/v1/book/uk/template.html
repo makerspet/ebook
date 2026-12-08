@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk" class="{{draft}}">
+<head>
+<meta charset="utf-8">
+<title>Зберіть і запрограмуйте автономного робота</title>
+<style>{{css}}</style>
+<script>
+  window.PagedConfig = { auto: true, after: () => { window.__pagedDone = true; } };
+</script>
+<script src="{{pagedjs}}"></script>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-brand"><img src="assets/logo.png" alt=""><span>Maker's Pet<sup>&reg;</sup></span></div>
+  <img class="cover-robot" src="assets/robot.png" alt="">
+  <div class="cover-text">
+    <div class="cover-title" style="font-size: 42pt">Зберіть і запрограмуйте<br>автономного робота</div>
+    <p class="cover-tag">Досвід у робототехніці не потрібен. Обладнання необов’язкове.</p>
+  </div>
+</section>
+
+<section class="colophon">
+  <p><strong>Зберіть і запрограмуйте автономного робота</strong><br>
+  Видання {{edition}}, {{date}}</p>
+  <p>Автор: Ilia O.</p>
+  <p>&copy; {{year}} REMAKE AI Statutory Trust, d/b/a Maker's Pet<br>
+  <a href="https://makerspet.com">makerspet.com</a></p>
+  <p>Maker's Pet<sup>&reg;</sup> — зареєстрована торговельна марка REMAKE AI Statutory Trust.</p>
+  <p>Найновіше видання, нотатки щодо збирання та посилання на підтримку (англійською) є на
+  <a href="https://makerspet.com/blog/bld-120mm-pack/">makerspet.com/blog/bld-120mm-pack</a>.</p>
+</section>
+
+<section class="toc">
+  <h2>Зміст</h2>
+  <ol>
+{{toc}}
+  </ol>
+</section>
+
+{{body}}
+
+</body>
+</html>

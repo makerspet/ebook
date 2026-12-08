@@ -1,0 +1,6 @@
+edition: 1.0
+date: decembrie 2026
+
+tip: Sfat
+note: Notă
+warning: Atenție

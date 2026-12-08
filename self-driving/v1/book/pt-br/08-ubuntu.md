@@ -149,8 +149,8 @@ No Ubuntu, só membros do grupo `dialout` podem abrir portas seriais, e o carreg
 
    ![Selecione /dev/ttyUSB0.](yt:fHPyjVdTNg4@4:39)
 
-   !!! tip
-       Ou rode `ls /dev/ttyUSB*` antes e depois de conectar; a nova entrada é o seu robô.
+    !!! tip
+        Ou rode `ls /dev/ttyUSB*` antes e depois de conectar; a nova entrada é o seu robô.
 
 6. Clique em **Upload**. Quando a saída mostrar `Connecting....`, segure o **BOOT** por 3–5 segundos.
 
@@ -198,9 +198,9 @@ encoder e mais).
 
    ![Configuração do WiFi pronta (em cima); o endereço IP do PC (embaixo).](yt:fHPyjVdTNg4@6:21)
 
-   !!! note
-       Se ele imprimir vários endereços (um pode ser do Docker), use o da sua rede doméstica, como
-       `192.168.1.x`.
+    !!! note
+        Se ele imprimir vários endereços (um pode ser do Docker), use o da sua rede doméstica, como
+        `192.168.1.x`.
 
 3. Conecte seu PC à rede WiFi **KAIA.AI**.
 4. Acesse `http://192.168.4.1`, digite o **SSID 2.4GHz** e a **WiFi Password** da sua rede de
@@ -317,10 +317,10 @@ Daqui em diante, tudo funciona como no capítulo 3.
 
    ![O LiDAR gira assim que o robô se conecta.](yt:fHPyjVdTNg4@10:41)
 
-   !!! note
-       Linhas ocasionais de `1 message(s) lost` e `RESULT_CRC_ERROR` são pacotes WiFi perdidos e não
-       causam problema. Se rolarem sem parar ou o RViz travar, veja "Erros de CRC frequentes" no
-       apêndice B.
+    !!! note
+        Linhas ocasionais de `1 message(s) lost` e `RESULT_CRC_ERROR` são pacotes WiFi perdidos e não
+        causam problema. Se rolarem sem parar ou o RViz travar, veja "Erros de CRC frequentes" no
+        apêndice B.
 
 4. No painel de baixo, inicie a teleoperação pelo teclado:
 

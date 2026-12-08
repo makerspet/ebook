@@ -149,8 +149,8 @@ dell'ESP32 (`esptool.py`) ha bisogno di due correzioni lato Python.
 
    ![Seleziona /dev/ttyUSB0.](yt:fHPyjVdTNg4@4:39)
 
-   !!! tip
-       In alternativa esegui `ls /dev/ttyUSB*` prima e dopo il collegamento; la nuova voce è il tuo robot.
+    !!! tip
+        In alternativa esegui `ls /dev/ttyUSB*` prima e dopo il collegamento; la nuova voce è il tuo robot.
 
 6. Fai clic su **Upload**. Quando l'output mostra `Connecting....`, tieni premuto **BOOT** per 3–5 secondi.
 
@@ -197,9 +197,9 @@ impulsi dell'encoder e altro).
 
    ![Configurazione WiFi pronta (in alto); l'indirizzo IP del PC (in basso).](yt:fHPyjVdTNg4@6:21)
 
-   !!! note
-       Se stampa più indirizzi (uno può essere di Docker), usa quello della tua rete di casa, per
-       esempio `192.168.1.x`.
+    !!! note
+        Se stampa più indirizzi (uno può essere di Docker), usa quello della tua rete di casa, per
+        esempio `192.168.1.x`.
 
 3. Collega il PC alla rete WiFi **KAIA.AI**.
 4. Apri `http://192.168.4.1` nel browser, inserisci il tuo **SSID 2.4GHz** a 2.4 GHz e la **WiFi
@@ -314,10 +314,10 @@ Da qui in poi tutto funziona come nel capitolo 3.
 
    ![Il LiDAR gira quando il robot si connette.](yt:fHPyjVdTNg4@10:41)
 
-   !!! note
-       Le righe occasionali `1 message(s) lost` e `RESULT_CRC_ERROR` sono pacchetti WiFi persi e
-       non fanno danni. Se scorrono di continuo o RViz si blocca, vedi "Errori CRC frequenti"
-       nell'appendice B.
+    !!! note
+        Le righe occasionali `1 message(s) lost` e `RESULT_CRC_ERROR` sono pacchetti WiFi persi e
+        non fanno danni. Se scorrono di continuo o RViz si blocca, vedi "Errori CRC frequenti"
+        nell'appendice B.
 
 4. Nel riquadro in basso, avvia la teleoperazione da tastiera:
 

@@ -1,0 +1,6 @@
+edition: 1.0
+date: prosinec 2026
+
+tip: Tip
+note: Poznámka
+warning: Upozornění

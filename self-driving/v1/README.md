@@ -20,7 +20,7 @@ python tools/build.py               # build/ebook-draft.pdf, with open questions
 python tools/build.py --timestamps  # same, each figure labeled with its timestamp or file name
 python tools/build.py --final       # build/ebook.pdf
 python tools/build.py --lang es      # Spanish edition: build/ebook-es-draft.pdf (add --final for build/ebook-es.pdf)
-# also --lang fr, de, it, pt-br, tr, zh, ja, th (folders under book/; brief in book/i18n/TRANSLATION.md)
+# also --lang fr, de, it, pt-br, tr, zh, ja, th, pl, uk, cs, ro, nl, el, hu, bg, ko, vi, hi, zh-hant, ar, he (folders under book/; brief in book/i18n/TRANSLATION.md)
 ```
 
 ## Reviewing figures

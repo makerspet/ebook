@@ -151,9 +151,9 @@ des ESP32 (`esptool.py`) braucht zwei Python-Korrekturen.
 
    ![/dev/ttyUSB0 auswählen.](yt:fHPyjVdTNg4@4:39)
 
-   !!! tip
-       Oder führe `ls /dev/ttyUSB*` vor und nach dem Anschließen aus; der neue Eintrag ist dein
-       Roboter.
+    !!! tip
+        Oder führe `ls /dev/ttyUSB*` vor und nach dem Anschließen aus; der neue Eintrag ist dein
+        Roboter.
 
 6. Klicke auf **Upload**. Wenn die Ausgabe `Connecting....` zeigt, halte **BOOT** 3–5 Sekunden
    lang gedrückt.
@@ -203,9 +203,9 @@ Motortyp, Encoder-Impulse und mehr).
 
    ![WLAN-Einrichtung bereit (oben); die IP-Adresse des PCs (unten).](yt:fHPyjVdTNg4@6:21)
 
-   !!! note
-       Wenn mehrere Adressen erscheinen (eine kann von Docker stammen), nimm die deines
-       Heimnetzes, etwa `192.168.1.x`.
+    !!! note
+        Wenn mehrere Adressen erscheinen (eine kann von Docker stammen), nimm die deines
+        Heimnetzes, etwa `192.168.1.x`.
 
 3. Verbinde deinen PC mit dem WLAN-Netz **KAIA.AI**.
 4. Öffne im Browser `http://192.168.4.1`, gib die **SSID 2.4GHz** und das **WiFi Password** deines
@@ -323,10 +323,10 @@ Ab hier funktioniert alles wie in Kapitel 3.
 
    ![Der LiDAR dreht sich, sobald der Roboter verbunden ist.](yt:fHPyjVdTNg4@10:41)
 
-   !!! note
-       Gelegentliche Zeilen `1 message(s) lost` und `RESULT_CRC_ERROR` sind verlorene WLAN-Pakete
-       und harmlos. Wenn sie ständig durchlaufen oder RViz stockt, siehe "Häufige CRC-Fehler" in
-       Anhang B.
+    !!! note
+        Gelegentliche Zeilen `1 message(s) lost` und `RESULT_CRC_ERROR` sind verlorene WLAN-Pakete
+        und harmlos. Wenn sie ständig durchlaufen oder RViz stockt, siehe "Häufige CRC-Fehler" in
+        Anhang B.
 
 4. Starte im unteren Teilfenster die Fernsteuerung per Tastatur:
 

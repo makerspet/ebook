@@ -1,0 +1,6 @@
+edition: 1.0
+date: tháng 12 năm 2026
+
+tip: Mẹo
+note: Lưu ý
+warning: Cảnh báo

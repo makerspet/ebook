@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="el" class="{{draft}}">
+<head>
+<meta charset="utf-8">
+<title>Φτιάξτε και προγραμματίστε ένα αυτόνομο ρομπότ</title>
+<style>{{css}}</style>
+<script>
+  window.PagedConfig = { auto: true, after: () => { window.__pagedDone = true; } };
+</script>
+<script src="{{pagedjs}}"></script>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-brand"><img src="assets/logo.png" alt=""><span>Maker's Pet<sup>&reg;</sup></span></div>
+  <img class="cover-robot" src="assets/robot.png" alt="">
+  <div class="cover-text">
+    <div class="cover-title" style="font-size: 34pt">Φτιάξτε και προγραμματίστε<br>ένα αυτόνομο ρομπότ</div>
+    <p class="cover-tag">Δεν χρειάζεται εμπειρία στη ρομποτική. Το υλικό είναι προαιρετικό.</p>
+  </div>
+</section>
+
+<section class="colophon">
+  <p><strong>Φτιάξτε και προγραμματίστε ένα αυτόνομο ρομπότ</strong><br>
+  Έκδοση {{edition}}, {{date}}</p>
+  <p>Συγγραφέας: Ilia O.</p>
+  <p>&copy; {{year}} REMAKE AI Statutory Trust, d/b/a Maker's Pet<br>
+  <a href="https://makerspet.com">makerspet.com</a></p>
+  <p>Το Maker's Pet<sup>&reg;</sup> είναι σήμα κατατεθέν της REMAKE AI Statutory Trust.</p>
+  <p>Η τελευταία έκδοση, οι σημειώσεις κατασκευής και οι σύνδεσμοι υποστήριξης (στα αγγλικά) βρίσκονται στο
+  <a href="https://makerspet.com/blog/bld-120mm-pack/">makerspet.com/blog/bld-120mm-pack</a>.</p>
+</section>
+
+<section class="toc">
+  <h2>Περιεχόμενα</h2>
+  <ol>
+{{toc}}
+  </ol>
+</section>
+
+{{body}}
+
+</body>
+</html>

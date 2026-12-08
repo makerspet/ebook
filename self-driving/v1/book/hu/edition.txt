@@ -1,0 +1,6 @@
+edition: 1.0
+date: 2026. december
+
+tip: Tipp
+note: Megjegyzés
+warning: Figyelem

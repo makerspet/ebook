@@ -1,0 +1,6 @@
+edition: 1.0
+date: грудень 2026
+
+tip: Порада
+note: Примітка
+warning: Увага

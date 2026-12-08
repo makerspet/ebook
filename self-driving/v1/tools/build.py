@@ -346,7 +346,7 @@ def build(draft, labels, lang='en'):
         if m and kind == 'chapter':
             toc.append((m.group(1), re.sub('<[^>]+>', '', m.group(2))))
             # move "3." / "Appendix B." into data-num so the running header shows just the title
-            n = re.match(r'((?:\S+ [A-Z]|\d+)\.)\s+(.*)', m.group(2), re.S)  # "3.", "Appendix B.", "附录 B."
+            n = re.match(r'((?:[^\s.]+ )+[A-Z]\.|[A-Z] [^\s.]+\.|\d+\.)\s+(.*)', m.group(2), re.S)  # "3.", "Appendix B.", "Phụ lục B.", "B függelék."
             if n:
                 body = body.replace(m.group(0), f'<h1 id="{m.group(1)}" data-num="{n.group(1)}">{n.group(2)}</h1>', 1)
         chapters.append(f'<section class="{kind}">\n{body}\n</section>')

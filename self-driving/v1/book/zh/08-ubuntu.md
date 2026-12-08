@@ -130,8 +130,8 @@
 
    ![选择 /dev/ttyUSB0。](yt:fHPyjVdTNg4@4:39)
 
-   !!! tip
-       也可以在插上前后各运行一次 `ls /dev/ttyUSB*`，新出现的那一项就是你的机器人。
+    !!! tip
+        也可以在插上前后各运行一次 `ls /dev/ttyUSB*`，新出现的那一项就是你的机器人。
 
 6. 点击 **Upload**。输出中出现 `Connecting....` 时，按住 **BOOT** 键 3–5 秒。
 
@@ -171,8 +171,8 @@ sketch 的 `data` 文件夹里存放着 YAML 文件，描述板子的 ESP32 引�
 
    ![WiFi 设置就绪（上）；电脑的 IP 地址（下）。](yt:fHPyjVdTNg4@6:21)
 
-   !!! note
-       如果打印出多个地址（其中一个可能属于 Docker），用你家庭网络的那个，例如 `192.168.1.x`。
+    !!! note
+        如果打印出多个地址（其中一个可能属于 Docker），用你家庭网络的那个，例如 `192.168.1.x`。
 
 3. 把电脑连到 **KAIA.AI** WiFi 网络。
 4. 在浏览器中打开 `http://192.168.4.1`，输入你的 2.4 GHz **SSID 2.4GHz** 和 **WiFi Password**，把电脑的 IP 粘贴到 **Local PC IPv4**，点击 **Connect**。
@@ -278,8 +278,8 @@ sketch 的 `data` 文件夹里存放着 YAML 文件，描述板子的 ESP32 引�
 
    ![机器人连接后激光雷达开始旋转。](yt:fHPyjVdTNg4@10:41)
 
-   !!! note
-       偶尔出现的 `1 message(s) lost` 和 `RESULT_CRC_ERROR` 行是丢失的 WiFi 数据包，无害。如果它们不停刷屏或 RViz 卡住，见附录 B 的“频繁出现 CRC 错误”。
+    !!! note
+        偶尔出现的 `1 message(s) lost` 和 `RESULT_CRC_ERROR` 行是丢失的 WiFi 数据包，无害。如果它们不停刷屏或 RViz 卡住，见附录 B 的“频繁出现 CRC 错误”。
 
 4. 在下方窗格中启动键盘遥控：
 

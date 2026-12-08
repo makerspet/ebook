@@ -1,0 +1,6 @@
+edition: 1.0
+date: december 2026
+
+tip: Tip
+note: Opmerking
+warning: Let op

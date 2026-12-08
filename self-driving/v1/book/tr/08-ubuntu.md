@@ -151,8 +151,8 @@ Ubuntu'da seri portları yalnızca `dialout` grubunun üyeleri açabilir ve ESP3
 
    ![/dev/ttyUSB0'ı seçin.](yt:fHPyjVdTNg4@4:39)
 
-   !!! tip
-       Ya da takmadan önce ve sonra `ls /dev/ttyUSB*` çalıştırın; yeni çıkan giriş robotunuzdur.
+    !!! tip
+        Ya da takmadan önce ve sonra `ls /dev/ttyUSB*` çalıştırın; yeni çıkan giriş robotunuzdur.
 
 6. **Upload**'a tıklayın. Çıktıda `Connecting....` görününce **BOOT**'u 3–5 saniye basılı tutun.
 
@@ -199,9 +199,9 @@ içerir.
 
    ![WiFi kurulumu hazır (üstte); PC'nin IP adresi (altta).](yt:fHPyjVdTNg4@6:21)
 
-   !!! note
-       Birden fazla adres yazdırırsa (biri Docker'ın olabilir), ev ağınızınkini kullanın, örneğin
-       `192.168.1.x`.
+    !!! note
+        Birden fazla adres yazdırırsa (biri Docker'ın olabilir), ev ağınızınkini kullanın, örneğin
+        `192.168.1.x`.
 
 3. PC'nizi **KAIA.AI** WiFi ağına bağlayın.
 4. `http://192.168.4.1` adresine gidin, 2.4 GHz ağınızın adını **SSID 2.4GHz** alanına, parolasını
@@ -320,10 +320,10 @@ Buradan sonra her şey Bölüm 3'teki gibi çalışır.
 
    ![Robot bağlanınca LiDAR dönüyor.](yt:fHPyjVdTNg4@10:41)
 
-   !!! note
-       Ara sıra görülen `1 message(s) lost` ve `RESULT_CRC_ERROR` satırları kaybolan WiFi
-       paketleridir ve zararsızdır. Sürekli akıyorlarsa ya da RViz takılıyorsa Ek B'deki "Sık CRC
-       hataları" başlığına bakın.
+    !!! note
+        Ara sıra görülen `1 message(s) lost` ve `RESULT_CRC_ERROR` satırları kaybolan WiFi
+        paketleridir ve zararsızdır. Sürekli akıyorlarsa ya da RViz takılıyorsa Ek B'deki "Sık CRC
+        hataları" başlığına bakın.
 
 4. Alt panelde teleoperasyonu (klavyeyle sürüş) başlatın:
 

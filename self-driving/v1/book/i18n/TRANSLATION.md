@@ -21,9 +21,30 @@ don't run the build; the lead does, after all files of a language are in.
 | Chinese (Simplified) | `zh` | `zh-Hans` | 你 | `# 附录 A. ...` |
 | Japanese | `ja` | `ja` | です/ます style | `# 付録 A. ...` |
 | Thai | `th` | `th` | neutral-polite, no particles like ครับ/ค่ะ | `# ภาคผนวก A. ...` |
+| Polish | `pl` | `pl` | ty (imperative "Podłącz") | `# Dodatek A. ...` |
+| Ukrainian | `uk` | `uk` | ви (imperative "Під'єднайте") | `# Додаток A. ...` |
+| Czech | `cs` | `cs` | vy (imperative "Připojte") | `# Příloha A. ...` |
+| Romanian | `ro` | `ro` | dumneavoastră imperative ("Conectați") | `# Anexa A. ...` |
+| Dutch | `nl` | `nl` | je/jij | `# Bijlage A. ...` |
+| Greek | `el` | `el` | polite plural imperative ("Συνδέστε") | `# Παράρτημα A. ...` |
+| Hungarian | `hu` | `hu` | te (tegező) | `# A függelék. ...` (letter first) |
+| Bulgarian | `bg` | `bg` | вие (imperative "Свържете") | `# Приложение A. ...` |
+| Korean | `ko` | `ko` | polite 해요체 / 하세요 | `# 부록 A. ...` |
+| Vietnamese | `vi` | `vi` | bạn | `# Phụ lục A. ...` |
+| Hindi | `hi` | `hi` | आप | `# परिशिष्ट A. ...` |
+| Chinese (Traditional, Taiwan) | `zh-hant` | `zh-Hant` | 你; Taiwan terms (程式, 軟體, 檔案, 網路) | `# 附錄 A. ...` |
+| Arabic | `ar` | `ar` (RTL via style.css; no `dir` attribute) | Modern Standard Arabic, imperative | `# الملحق A. ...` |
+| Hebrew | `he` | `he` (RTL via style.css; no `dir` attribute) | gender-neutral infinitive instructions ("לחבר את...") | `# נספח A. ...` |
 
 Chapter headings keep the number and period: `# 1. <title>`. Appendix letters stay Latin A–D, with
 a space before the letter, exactly as in the table (the build splits the number off at that point).
+
+Scripts without spaces between words (Chinese, Japanese, Thai): write each paragraph, list item and
+callout body on ONE line; a line break inside a paragraph prints as a stray space.
+
+Right-to-left editions (Arabic, Hebrew): write the text normally; the build keeps code blocks,
+commands, URLs and file names left-to-right. Keep Western digits (0–9) everywhere. Inline Latin
+terms (ROS 2, ESP32, **Upload**) stay as they are inside the RTL sentence.
 
 ## Voice
 

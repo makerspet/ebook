@@ -1,0 +1,6 @@
+edition: 1.0
+date: 2026년 12월
+
+tip: 팁
+note: 참고
+warning: 경고

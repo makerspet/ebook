@@ -148,8 +148,8 @@ On Ubuntu, only members of the `dialout` group can open serial ports, and the ES
 
    ![Select /dev/ttyUSB0.](yt:fHPyjVdTNg4@4:39)
 
-   !!! tip
-       Or run `ls /dev/ttyUSB*` before and after plugging in; the new entry is your robot.
+    !!! tip
+        Or run `ls /dev/ttyUSB*` before and after plugging in; the new entry is your robot.
 
 6. Click **Upload**. When the output shows `Connecting....`, hold **BOOT** for 3–5 seconds.
 
@@ -195,9 +195,9 @@ properties (base and wheel diameter, wheel spacing, motor type, encoder pulses a
 
    ![WiFi setup ready (top); the PC's IP address (bottom).](yt:fHPyjVdTNg4@6:21)
 
-   !!! note
-       If it prints several addresses (one may be Docker's), use your home network's, such as
-       `192.168.1.x`.
+    !!! note
+        If it prints several addresses (one may be Docker's), use your home network's, such as
+        `192.168.1.x`.
 
 3. Connect your PC to the **KAIA.AI** WiFi network.
 4. Browse to `http://192.168.4.1`, enter your 2.4 GHz **SSID 2.4GHz** and **WiFi Password**, paste
@@ -312,9 +312,9 @@ From here on, everything works as in Chapter 3.
 
    ![The LiDAR spins once the robot connects.](yt:fHPyjVdTNg4@10:41)
 
-   !!! note
-       Occasional `1 message(s) lost` and `RESULT_CRC_ERROR` lines are lost WiFi packets and
-       harmless. If they scroll constantly or RViz stalls, see "Frequent CRC errors" in Appendix B.
+    !!! note
+        Occasional `1 message(s) lost` and `RESULT_CRC_ERROR` lines are lost WiFi packets and
+        harmless. If they scroll constantly or RViz stalls, see "Frequent CRC errors" in Appendix B.
 
 4. In the bottom pane, start keyboard teleoperation:
 

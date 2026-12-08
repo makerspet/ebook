@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+Thai:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+Thai:wght@400;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Serif+Hebrew:wght@400;600;700&display=swap');
 
 :root {
   --serif: "Source Serif 4", Georgia, serif;
@@ -26,6 +26,11 @@
 :root:lang(zh) { --serif: "Source Serif 4", "Noto Serif SC", serif; --mono: "JetBrains Mono", "Noto Serif SC", monospace; }
 :root:lang(ja) { --serif: "Source Serif 4", "Noto Serif JP", serif; --mono: "JetBrains Mono", "Noto Serif JP", monospace; }
 :root:lang(th) { --serif: "Source Serif 4", "Noto Serif Thai", serif; --mono: "JetBrains Mono", "Noto Serif Thai", monospace; }
+:root:lang(zh-Hant) { --serif: "Source Serif 4", "Noto Serif TC", serif; --mono: "JetBrains Mono", "Noto Serif TC", monospace; }
+:root:lang(ko) { --serif: "Source Serif 4", "Noto Serif KR", serif; --mono: "JetBrains Mono", "Noto Serif KR", monospace; }
+:root:lang(hi) { --serif: "Source Serif 4", "Noto Serif Devanagari", serif; --mono: "JetBrains Mono", "Noto Serif Devanagari", monospace; }
+:root:lang(ar) { --serif: "Source Serif 4", "Noto Naskh Arabic", serif; --mono: "JetBrains Mono", "Noto Naskh Arabic", monospace; }
+:root:lang(he) { --serif: "Source Serif 4", "Noto Serif Hebrew", serif; --mono: "JetBrains Mono", "Noto Serif Hebrew", monospace; }
 html { font: 10.5pt/1.5 var(--serif); color: var(--ink); }
 body { margin: 0; }
 
@@ -116,3 +121,23 @@ p > img { max-width: 100%; max-height: 4in; display: block; margin: .08in auto; 
 /* inside a keep group only the group itself avoids breaks; nested avoids confuse paged.js */
 .keep li, .keep pre, .keep figure, .keep .pair { break-inside: auto; }
 
+
+/* ---- right-to-left editions (ar, he): mirror the layout, keep code and commands left-to-right ---- */
+/* paged.js lays pages out as CSS columns and only finds overflow to the right, so <html> must stay
+   LTR (no dir="rtl"); the content inside each page is right-to-left instead */
+:lang(ar) section, :lang(ar) .toc, :lang(ar) .colophon, :lang(ar) .cover, :lang(he) section, :lang(he) .toc, :lang(he) .colophon, :lang(he) .cover { direction: rtl; }
+:lang(ar) ul, :lang(he) ul, :lang(ar) ol, :lang(he) ol { padding-left: 0; padding-right: .28in; }
+:lang(ar) th, :lang(he) th, :lang(ar) td, :lang(he) td { text-align: right; }
+:lang(ar) .toc .pn, :lang(he) .toc .pn { text-align: left; }
+:lang(ar) .pair figure + figure, :lang(he) .pair figure + figure { margin-left: 0; margin-right: .16in; }
+:lang(ar) .admonition, :lang(he) .admonition { border-left: 0; border-right: 4px solid var(--note); border-radius: 3pt 0 0 3pt; }
+:lang(ar) .admonition.warning, :lang(he) .admonition.warning, :lang(ar) .admonition.danger, :lang(he) .admonition.danger { border-right-color: var(--warn); }
+:lang(ar) .admonition.tip, :lang(he) .admonition.tip { border-right-color: var(--tip); }
+:lang(ar) .admonition.update, :lang(he) .admonition.update { border-right-color: var(--accent); }
+:lang(ar) .admonition.draft, :lang(he) .admonition.draft { border-right-color: #9b59b6; }
+:lang(ar) pre, :lang(he) pre { direction: ltr; text-align: left; }
+:lang(ar) code, :lang(he) code, :lang(ar) kbd, :lang(he) kbd { direction: ltr; unicode-bidi: isolate; }
+:lang(ar) .cover-brand, :lang(he) .cover-brand { direction: ltr; }
+/* paged.js builds the header/footer as a grid; RTL reverses it and collapses the two boxes into the middle */
+:lang(ar) .pagedjs_margin-top, :lang(he) .pagedjs_margin-top, :lang(ar) .pagedjs_margin-bottom, :lang(he) .pagedjs_margin-bottom { direction: ltr; }
+:lang(ar) .pagedjs_margin-content, :lang(he) .pagedjs_margin-content { unicode-bidi: plaintext; }

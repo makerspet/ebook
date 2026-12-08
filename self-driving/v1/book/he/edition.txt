@@ -1,0 +1,6 @@
+edition: 1.0
+date: דצמבר 2026
+
+tip: טיפ
+note: הערה
+warning: אזהרה

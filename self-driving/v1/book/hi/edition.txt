@@ -1,0 +1,6 @@
+edition: 1.0
+date: दिसंबर 2026
+
+tip: सुझाव
+note: नोट
+warning: चेतावनी
